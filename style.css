@@ -1,0 +1,291 @@
+:root {
+    --bg-color: #000000;
+    --card-bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --primary-color: #FFD700;
+    --primary-color-hover: #FFC700;
+    --border-color: #333;
+    --input-bg: #252525;
+    --error-color: #e74c3c;
+    --success-color: #2ecc71;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+.loader-wrapper.fade-out { opacity: 0; visibility: hidden; }
+.loader { border: 5px solid var(--border-color); border-top: 5px solid var(--primary-color); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.form-container {
+    width: 100%;
+    max-width: 700px;
+    background-color: var(--card-bg-color);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--border-color);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 20px;
+}
+
+.school-logo {
+    max-width: 120px;
+    margin-bottom: 15px;
+}
+
+.form-header h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--text-color);
+}
+
+/* شريط التقدم */
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    position: relative;
+}
+.progress-bar::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 1;
+}
+.step {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+.step-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    color: var(--text-color);
+    font-weight: bold;
+    margin-bottom: 5px;
+    transition: background-color 0.3s;
+}
+.step.active .step-number {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+.step-title {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+.step.active .step-title {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* خطوات النموذج */
+.form-step {
+    display: none;
+}
+.form-step.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* حقول الإدخال العائمة */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 15px 10px 5px;
+    background-color: var(--input-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+.input-group label {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 1rem;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group select:focus + label,
+.input-group select:valid + label {
+    top: 10px;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+}
+.input-group.valid::after {
+    content: '✔';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--success-color);
+    font-size: 1.2rem;
+}
+
+/* الخريطة */
+.map-container { margin-top: 20px; }
+.map-container label { display: block; margin-bottom: 10px; color: #aaa; }
+#map { height: 300px; width: 100%; border-radius: 8px; border: 2px solid var(--border-color); }
+
+/* رفع الملفات */
+.file-upload-container label { display: block; margin-bottom: 10px; color: #aaa; }
+.drop-area {
+    border: 2px dashed var(--primary-color);
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.drop-area:hover, .drop-area.dragover {
+    background-color: rgba(255, 215, 0, 0.1);
+}
+.drop-area .upload-icon { font-size: 3rem; margin-bottom: 10px; }
+#photoInput { display: none; }
+.image-preview {
+    margin-top: 20px;
+    text-align: center;
+}
+.image-preview img {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 3px solid var(--primary-color);
+}
+
+/* أزرار التنقل */
+.form-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+.btn-nav {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+.btn-nav:not(:disabled):hover {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+}
+.btn-nav:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#nextBtn, #submitBtn {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+#nextBtn:hover, #submitBtn:hover {
+    background-color: var(--primary-color-hover);
+}
+
+/* شاشة النجاح */
+.success-screen {
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+.success-content h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+.tracking-id {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-color);
+    background-color: var(--input-bg);
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 20px 0;
+}
+.btn-download {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-download:hover {
+    background-color: var(--primary-color-hover);
+    transform: translateY(-2px);
+}
+
+/* تصميم متجاوب */
+@media (max-width: 600px) {
+    .form-container { padding: 20px; }
+    .form-header h1 { font-size: 1.5rem; }
+    .step-title { font-size: 0.8rem; }
+}

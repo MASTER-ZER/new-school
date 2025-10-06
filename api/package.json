@@ -1,0 +1,14 @@
+{
+  "name": "school-master-advanced",
+  "version": "1.0.0",
+  "description": "Advanced student registration system",
+  "main": "index.html",
+  "scripts": {
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "formidable": "^3.5.1",
+    "node-fetch": "^3.3.2",
+    "jspdf": "^2.5.1"
+  }
+}

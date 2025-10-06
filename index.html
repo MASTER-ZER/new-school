@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Master - نظام التسجيل</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loader-wrapper"><div class="loader"></div></div>
+    
+    <div class="form-container">
+        <header class="form-header">
+            <img src="public/logo.png" alt="School Master Logo" class="school-logo">
+            <h1>نظام التسجيل الإلكتروني</h1>
+        </header>
+
+        <!-- شريط التقدم -->
+        <div class="progress-bar">
+            <div class="step active" data-step="1"><span class="step-number">1</span><span class="step-title">الهوية</span></div>
+            <div class="step" data-step="2"><span class="step-number">2</span><span class="step-title">الاتصال</span></div>
+            <div class="step" data-step="3"><span class="step-number">3</span><span class="step-title">المرفقات</span></div>
+        </div>
+
+        <!-- نموذج متعدد المراحل -->
+        <form id="multiStepForm" enctype="multipart/form-data">
+            <!-- المرحلة الأولى: الهوية -->
+            <div class="form-step active" id="step1">
+                <div class="input-group">
+                    <input type="text" id="fullName" name="fullName" required>
+                    <label for="fullName">الاسم الكامل</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="nationalId" name="nationalId" required>
+                    <label for="nationalId">الرقم القومي</label>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="birthDate" name="birthDate" required>
+                    <label for="birthDate">تاريخ الميلاد</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="nationality" name="nationality" required>
+                    <label for="nationality">الجنسية</label>
+                </div>
+                <div class="input-group">
+                    <select id="studyYear" name="studyYear" required>
+                        <option value="" disabled selected>اختر السنة الدراسية</option>
+                        <option value="الأول الإعدادي">الأول الإعدادي</option>
+                        <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                        <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+                    </select>
+                    <label for="studyYear">السنة الدراسية</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="fees" name="fees" readonly>
+                    <label for="fees">المصروفات المستحقة (ج.م)</label>
+                </div>
+            </div>
+
+            <!-- المرحلة الثانية: الاتصال -->
+            <div class="form-step" id="step2">
+                <div class="input-group">
+                    <input type="tel" id="phone" name="phone" required>
+                    <label for="phone">رقم الهاتف الجوال</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" name="email" required>
+                    <label for="email">البريد الإلكتروني</label>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="address" name="address" required>
+                    <label for="address">العنوان المفصل</label>
+                </div>
+                <div class="map-container">
+                    <label>اختر الموقع الجغرافي (اضغط على الخريطة)</label>
+                    <div id="map"></div>
+                    <input type="hidden" id="coordinates" name="coordinates">
+                </div>
+            </div>
+
+            <!-- المرحلة الثالثة: المرفقات -->
+            <div class="form-step" id="step3">
+                <div class="file-upload-container">
+                    <label>صورة الطالب الشخصية</label>
+                    <div class="drop-area" id="dropArea">
+                        <div class="upload-icon">📷</div>
+                        <p>اسحب وأفلت الصورة هنا أو اضغط للاختيار</p>
+                        <input type="file" id="photoInput" name="studentPhoto" accept="image/jpeg, image/png" required>
+                    </div>
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+            </div>
+
+            <!-- أزرار التنقل -->
+            <div class="form-navigation">
+                <button type="button" class="btn-nav" id="prevBtn" disabled>السابق</button>
+                <button type="button" class="btn-nav" id="nextBtn">التالي</button>
+                <button type="submit" class="btn-nav" id="submitBtn" style="display: none;">إرسال</button>
+            </div>
+        </form>
+
+        <!-- شاشة النجاح -->
+        <div class="success-screen" id="successScreen" style="display: none;">
+            <div class="success-content">
+                <h2>🎉 تم التسجيل بنجاح!</h2>
+                <p>شكراً لك، تم استلام بياناتك. رقم المتابعة الخاص بك هو:</p>
+                <p class="tracking-id" id="trackingId"></p>
+                <a href="#" id="downloadPdf" class="btn-download" target="_blank">تحميل الإيصال (PDF)</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
